@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lista de Ramais</title>
+    <link rel="icon" href="logo_ebrali-2025.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#f0fdf4',
+                100: '#dcfce7',
+                200: '#bbf7d0',
+                300: '#86efac',
+                400: '#4ade80',
+                500: '#22c55e',
+                600: '#16a34a',
+                700: '#15803d',
+                800: '#166534',
+                900: '#14532d',
+              },
+              secondary: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                200: '#bfdbfe',
+                300: '#93c5fd',
+                400: '#60a5fa',
+                500: '#3b82f6',
+                600: '#2563eb',
+                700: '#1d4ed8',
+                800: '#1e40af',
+                900: '#1e3a8a',
+              }
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+              'fade-in': 'fadeIn 0.5s ease-in',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-8 transition-all duration-300 hover:shadow-lg flex justify-center">
+        <img src="logo_ebrali-2025.png" alt="EBRALI SA Logo" class="h-20">
+      </div>
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-8 transition-all duration-300">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="text-center sm:text-left">
+            <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Lista de Ramais</h1>
+            <p class="text-gray-500 dark:text-gray-400">Encontre facilmente os contatos da equipe</p>
+            </div>
+          </div>
+          
+          <div class="flex-shrink-0">
+            <button id="themeToggle" class="w-12 h-12 flex items-center justify-center rounded-full bg-white dark:bg-gray-700 text-gray-700 dark:text-yellow-300 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110" title="Alternar tema">
+              <i id="themeIcon" class="mdi mdi-weather-night text-2xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-8 transition-all duration-300 hover:shadow-lg">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+          <div class="space-y-1">
+            <label for="filterName" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Pesquisar por nome</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <i class="mdi mdi-account-search text-gray-400"></i>
+              </div>
+              <input type="text" id="filterName" placeholder="Digite o nome..." 
+                class="pl-10 w-full rounded-md border-gray-300 shadow-sm focus:border-primary-300 focus:ring focus:ring-primary-200 focus:ring-opacity-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400">
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label for="filterExt" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Pesquisar por ramal</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <i class="mdi mdi-phone-classic text-gray-400"></i>
+              </div>
+              <input type="text" id="filterExt" placeholder="Ex: 31 ou 317" 
+                class="pl-10 w-full rounded-md border-gray-300 shadow-sm focus:border-primary-300 focus:ring focus:ring-primary-200 focus:ring-opacity-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400">
+            </div>
+          </div>
+          <div>
+            <button id="clearFilters" class="w-full md:w-auto px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-md hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors flex items-center justify-center space-x-2">
+              <i class="mdi mdi-filter-remove"></i>
+              <span>Limpar filtros</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="listContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+
+      document.addEventListener('DOMContentLoaded', function() {
+        AOS.init({
+          duration: 800,
+          easing: 'ease-in-out',
+          once: true,
+          mirror: false
+        });
+      });
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
